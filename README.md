@@ -32,3 +32,37 @@ PerimeterAI dashboard
 For each processed frame, the server sends one JSON analytics message followed by one binary JPEG message. The frontend consumes both to update metrics and draw the annotated image.
 
 ## Research & Real-World Use Cases
+
+This prototype demonstrates general computer-vision building blocks—person detection, fixed region-of-interest checks, and a temporally decaying activity visualization. These ideas may be useful when prototyping:
+
+1. **Temporary restricted zones:** flagging detected people whose centers enter a configured image region.
+2. **Facility occupancy awareness:** visualizing where detections repeatedly occur in a camera view.
+3. **Industrial hazard-zone demonstrations:** showing how a camera-based zone alert might be presented to an operator.
+
+These are illustrative use cases, not validated deployments. No specific IEEE or Wiley paper, dataset, or evaluation was supplied for this project, so PerimeterAI does **not** claim to implement or reproduce a particular publication. The heatmap is a simple decaying accumulation of detections; it is not person tracking, calibrated density estimation, or crowd-flow analysis.
+
+## Run locally
+
+### Backend with Python
+
+Python 3.10 is required. From the project root:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn backend.main:app --host 127.0.0.1 --port 8080
+```
+
+The first launch downloads the YOLOv8n-seg weights. Check the health endpoint:
+
+```bash
+curl http://127.0.0.1:8080/health
+```
+
+### Frontend
+
+The default WebSocket URL in `frontend/app.js` is `ws://localhost:8080/ws`. In a second terminal, from the project root, serve the frontend:
+
+```bash
+python3 -m http.server 5500 --directory frontend
