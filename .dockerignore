@@ -1,0 +1,12 @@
+.git
+.venv
+venv
+__pycache__
+*.py[cod]
+*.pt
+.env
+.DS_Store
+frontend/
+deploy/
+README.md
+.gitignore
