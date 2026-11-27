@@ -31,3 +31,36 @@ const tempCtx = tempCanvas.getContext('2d');
 
 let started = false;
 let socket = null;
+let intervalId = null;
+let eventTotal = 0;
+const maxVisibleEvents = 50;
+
+function setSystemState(text, active = false) {
+  statusTextEl.textContent = text;
+  statusEl.classList.toggle('active', active);
+}
+
+function setFeedState(text, active = false) {
+  feedPillText.textContent = text;
+  feedPill.classList.toggle('active', active);
+}
+
+function addEvent(message) {
+  if (emptyEvent.isConnected) emptyEvent.remove();
+
+  const item = document.createElement('li');
+  const timestamp = document.createElement('time');
+  const messageEl = document.createElement('span');
+  const alert = /alert|intrusion/i.test(message);
+
+  timestamp.className = 'event-time';
+  timestamp.dateTime = new Date().toISOString();
+  timestamp.textContent = `[${new Date().toLocaleTimeString()}]`;
+  messageEl.className = 'event-message';
+  messageEl.textContent = message;
+  item.className = alert ? 'alert-event' : 'normal-event';
+  item.append(timestamp, messageEl);
+  eventLog.prepend(item);
+
+  while (eventLog.children.length > maxVisibleEvents) {
+    eventLog.lastElementChild.remove();
