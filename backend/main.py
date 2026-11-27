@@ -62,3 +62,35 @@ async def websocket_endpoint(websocket: WebSocket):
                     people.append((x1, y1, x2, y2, center_x, center_y, inside_zone))
                     cv2.circle(heatmap, (center_x, center_y), 20, 1.0, -1)
 
+            intrusion = any(person[6] for person in people)
+            heatmap_intensity = np.clip(heatmap * 32, 0, 255).astype(np.uint8)
+            heatmap_color = cv2.applyColorMap(heatmap_intensity, cv2.COLORMAP_JET)
+            blended = cv2.addWeighted(annotated, 0.7, heatmap_color, 0.3, 0)
+            heatmap_mask = cv2.threshold(
+                heatmap_intensity, 1, 255, cv2.THRESH_BINARY
+            )[1]
+            cv2.copyTo(blended, heatmap_mask, annotated)
+
+            zone_color = (0, 0, 255) if intrusion else (60, 220, 120)
+            cv2.rectangle(
+                annotated,
+                (ZONE[0], ZONE[1]),
+                (ZONE[2], ZONE[3]),
+                zone_color,
+                4 if intrusion else 2,
+            )
+
+            for x1, y1, x2, y2, _, _, inside_zone in people:
+                color = (0, 0, 255) if inside_zone else (60, 220, 120)
+                thickness = 4 if inside_zone else 2
+                top_left = (int(x1), int(y1))
+                bottom_right = (int(x2), int(y2))
+                cv2.rectangle(annotated, top_left, bottom_right, color, thickness)
+                cv2.putText(
+                    annotated,
+                    "PERSON",
+                    (top_left[0], max(24, top_left[1] - 8)),
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    0.65,
+                    color,
+                    2,
