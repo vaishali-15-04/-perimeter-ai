@@ -97,3 +97,36 @@ function updateAnalytics(payload) {
       `X: ${payload.zone[0]}–${payload.zone[2]}  Y: ${payload.zone[1]}–${payload.zone[3]}`;
   }
 
+  if (Array.isArray(payload.events)) {
+    payload.events.forEach((message) => {
+      if (typeof message === 'string') addEvent(message);
+    });
+  }
+}
+
+function captureAndSend() {
+  if (!socket || socket.readyState !== WebSocket.OPEN) return;
+  if (socket.bufferedAmount > 1024 * 1024) return;
+  if (!video.videoWidth || !video.videoHeight) return;
+
+  tempCanvas.width = frameWidth;
+  tempCanvas.height = frameHeight;
+  const scale = Math.max(
+    frameWidth / video.videoWidth,
+    frameHeight / video.videoHeight
+  );
+  const drawWidth = video.videoWidth * scale;
+  const drawHeight = video.videoHeight * scale;
+  const offsetX = (frameWidth - drawWidth) / 2;
+  const offsetY = (frameHeight - drawHeight) / 2;
+  tempCtx.drawImage(video, offsetX, offsetY, drawWidth, drawHeight);
+
+  tempCanvas.toBlob((blob) => {
+    if (blob && socket && socket.readyState === WebSocket.OPEN) {
+      socket.send(blob);
+    }
+  }, 'image/jpeg', 0.7);
+}
+
+function stopCamera() {
+  const stream = video.srcObject;
