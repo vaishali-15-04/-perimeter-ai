@@ -130,3 +130,36 @@ function captureAndSend() {
 
 function stopCamera() {
   const stream = video.srcObject;
+  if (stream instanceof MediaStream) {
+    stream.getTracks().forEach((track) => track.stop());
+  }
+  video.srcObject = null;
+}
+
+async function startMonitoring() {
+  if (started) return;
+  started = true;
+  startButton.disabled = true;
+  startButtonText.textContent = 'Connecting…';
+  setSystemState('CONNECTING');
+  setFeedState('CONNECTING');
+  addEvent('Starting camera and connecting to inference service');
+
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video: { width: 640, height: 480 }
+    });
+    video.srcObject = stream;
+    await video.play();
+
+    socket = new WebSocket(WS_URL);
+    socket.binaryType = 'blob';
+
+    socket.onopen = () => {
+      setSystemState('ACTIVE', true);
+      setFeedState('LIVE', true);
+      analysisLabel.textContent = 'LIVE ANALYSIS';
+      startButtonText.textContent = 'Monitoring active';
+      feedEmpty.classList.add('hidden');
+      addEvent('WebSocket connected — monitoring active');
+      intervalId = setInterval(captureAndSend, 100);
