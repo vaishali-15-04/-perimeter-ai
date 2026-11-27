@@ -64,3 +64,36 @@ function addEvent(message) {
 
   while (eventLog.children.length > maxVisibleEvents) {
     eventLog.lastElementChild.remove();
+  }
+
+  eventTotal += 1;
+  eventCount.textContent = `${eventTotal} EVENT${eventTotal === 1 ? '' : 'S'}`;
+}
+
+function updateAnalytics(payload) {
+  if (!Number.isInteger(payload.people_count) || typeof payload.intrusion !== 'boolean') {
+    addEvent('Received incomplete analytics data from backend');
+    return;
+  }
+
+  peopleCountEl.textContent = String(payload.people_count);
+  const intrusion = payload.intrusion;
+  warningBanner.classList.toggle('intrusion', intrusion);
+  zoneBox.classList.toggle('intrusion', intrusion);
+  zoneStatus.classList.toggle('active', intrusion);
+  warningTitle.textContent = intrusion ? 'Zone intrusion detected' : 'Zone clear';
+  warningDescription.textContent = intrusion
+    ? 'A person is inside the restricted boundary.'
+    : 'No person detected inside Zone A.';
+  warningState.textContent = intrusion ? 'INTRUSION' : 'CLEAR';
+  zoneStatus.querySelector('span').textContent = intrusion ? 'ALERT' : 'ARMED';
+
+  if (
+    Array.isArray(payload.zone)
+    && payload.zone.length === 4
+    && payload.zone.every(Number.isFinite)
+  ) {
+    zoneCoordinates.textContent =
+      `X: ${payload.zone[0]}–${payload.zone[2]}  Y: ${payload.zone[1]}–${payload.zone[3]}`;
+  }
+
