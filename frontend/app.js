@@ -163,3 +163,36 @@ async function startMonitoring() {
       feedEmpty.classList.add('hidden');
       addEvent('WebSocket connected — monitoring active');
       intervalId = setInterval(captureAndSend, 100);
+    };
+
+    socket.onmessage = (event) => {
+      if (typeof event.data === 'string') {
+        try {
+          const payload = JSON.parse(event.data);
+          if (payload.type === 'analytics') updateAnalytics(payload);
+        } catch (error) {
+          addEvent(`Invalid analytics message: ${error.message}`);
+        }
+        return;
+      }
+
+      const imageUrl = URL.createObjectURL(event.data);
+      const image = new Image();
+      image.onload = () => {
+        outputCanvas.width = image.width;
+        outputCanvas.height = image.height;
+        outputCtx.drawImage(image, 0, 0);
+        URL.revokeObjectURL(imageUrl);
+      };
+      image.onerror = () => {
+        URL.revokeObjectURL(imageUrl);
+        addEvent('Could not render an annotated frame');
+      };
+      image.src = imageUrl;
+    };
+
+    socket.onerror = () => {
+      setSystemState('CONNECTION ERROR');
+      setFeedState('ERROR');
+      startButtonText.textContent = 'Connection error';
+      addEvent('WebSocket connection error — check backend URL and availability');
