@@ -126,3 +126,31 @@ async def websocket_endpoint(websocket: WebSocket):
             events = []
             if intrusion and not previous_intrusion:
                 events.append("ALERT: Intrusion detected in Zone A")
+            elif previous_intrusion and not intrusion:
+                events.append("Zone A intrusion cleared")
+            if len(people) != previous_people_count:
+                events.append(f"People count changed: {len(people)}")
+            previous_intrusion = intrusion
+            previous_people_count = len(people)
+
+            ok, encoded = cv2.imencode(
+                ".jpg", annotated, [int(cv2.IMWRITE_JPEG_QUALITY), 80]
+            )
+            if not ok:
+                print("Failed to encode annotated frame")
+                continue
+
+            await websocket.send_json(
+                {
+                    "type": "analytics",
+                    "people_count": len(people),
+                    "intrusion": intrusion,
+                    "zone": ZONE,
+                    "events": events,
+                }
+            )
+            await websocket.send_bytes(encoded.tobytes())
+    except WebSocketDisconnect:
+        print("Client disconnected")
+    except Exception as error:
+        print(f"WebSocket processing error: {error}")
