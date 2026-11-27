@@ -196,3 +196,32 @@ async function startMonitoring() {
       setFeedState('ERROR');
       startButtonText.textContent = 'Connection error';
       addEvent('WebSocket connection error — check backend URL and availability');
+    };
+
+    socket.onclose = () => {
+      if (intervalId !== null) {
+        clearInterval(intervalId);
+        intervalId = null;
+      }
+      started = false;
+      startButton.disabled = false;
+      startButtonText.textContent = 'Start monitoring';
+      setSystemState('STANDBY');
+      setFeedState('OFFLINE');
+      analysisLabel.textContent = 'OFFLINE';
+      feedEmpty.classList.remove('hidden');
+      stopCamera();
+      addEvent('Monitoring connection closed');
+    };
+  } catch (error) {
+    started = false;
+    startButton.disabled = false;
+    startButtonText.textContent = 'Start monitoring';
+    setSystemState('CAMERA / CONNECTION ERROR');
+    setFeedState('ERROR');
+    stopCamera();
+    addEvent(`Could not start monitoring: ${error.message}`);
+  }
+}
+
+startButton.addEventListener('click', startMonitoring);
