@@ -94,3 +94,35 @@ async def websocket_endpoint(websocket: WebSocket):
                     0.65,
                     color,
                     2,
+                    cv2.LINE_AA,
+                )
+
+            banner_color = (0, 0, 190) if intrusion else (35, 75, 55)
+            banner_text = (
+                "ALERT: ZONE INTRUSION!" if intrusion else "ZONE A: CLEAR"
+            )
+            cv2.rectangle(annotated, (12, 12), (340, 82), banner_color, -1)
+            cv2.putText(
+                annotated,
+                f"People: {len(people)}",
+                (24, 40),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.72,
+                (255, 255, 255),
+                2,
+                cv2.LINE_AA,
+            )
+            cv2.putText(
+                annotated,
+                banner_text,
+                (24, 68),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.56,
+                (255, 255, 255),
+                2,
+                cv2.LINE_AA,
+            )
+
+            events = []
+            if intrusion and not previous_intrusion:
+                events.append("ALERT: Intrusion detected in Zone A")
