@@ -66,3 +66,37 @@
             </div>
             <div class="feed-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
             <div class="feed-overlay" aria-hidden="true">
+              <span>CAM 01 <b>·</b> 640 × 480</span>
+              <span class="rec-indicator"><i></i><span id="analysisLabel">OFFLINE</span></span>
+            </div>
+          </div>
+
+          <div class="feed-footer">
+            <span><i class="legend-dot person-dot"></i> PERSON</span>
+            <span><i class="legend-dot zone-dot"></i> SAFE ZONE</span>
+            <span><i class="legend-dot heat-dot"></i> ACTIVITY HEAT</span>
+          </div>
+        </article>
+
+        <aside class="analytics-column" aria-label="Live analytics">
+          <article class="panel people-panel">
+            <div class="panel-header compact-header">
+              <div>
+                <p class="panel-kicker">LIVE ANALYTICS</p>
+                <h2>People in frame</h2>
+              </div>
+              <span class="metric-icon" aria-hidden="true">◎</span>
+            </div>
+            <div class="people-metric">
+              <strong id="peopleCount">—</strong>
+              <span>PERSONS<br>DETECTED</span>
+            </div>
+            <div class="metric-foot">
+              <span>Updated per frame</span>
+              <span class="metric-model">YOLOv8n-seg</span>
+            </div>
+          </article>
+
+          <article class="warning-banner" id="warningBanner" aria-live="assertive">
+            <span class="warning-icon" aria-hidden="true">!</span>
+            <div>
