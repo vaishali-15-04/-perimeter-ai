@@ -100,3 +100,37 @@ button {
 .meta-item {
   display: flex;
   align-items: center;
+}
+
+.header-meta {
+  gap: 22px;
+}
+
+.environment-tag,
+.system-state {
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.environment-tag {
+  color: var(--muted);
+}
+
+.system-state {
+  gap: 8px;
+  color: var(--muted);
+}
+
+.system-state i,
+.feed-pill i,
+.zone-status i,
+.console-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: #687283;
+}
+
