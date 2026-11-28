@@ -1,0 +1,34 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #0a0c10;
+  --surface: #11151c;
+  --surface-raised: #171c24;
+  --surface-soft: #0e1218;
+  --border: #252b35;
+  --border-soft: rgba(255, 255, 255, 0.07);
+  --text: #edf1f7;
+  --muted: #8a94a5;
+  --green: #63dda5;
+  --green-dim: rgba(99, 221, 165, 0.1);
+  --red: #ff626b;
+  --red-dim: rgba(255, 98, 107, 0.1);
+  --blue: #8598ff;
+}
+
+body {
+  min-height: 100vh;
+  padding: 0 30px 24px;
+  background:
+    radial-gradient(ellipse at 50% -35%, rgba(80, 103, 163, 0.13), transparent 55%),
+    var(--bg);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button {
