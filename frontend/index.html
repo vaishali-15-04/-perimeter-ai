@@ -32,3 +32,37 @@
 
     <main>
       <section class="page-heading">
+        <div>
+          <p class="eyebrow">OPERATIONS / COMPUTER VISION</p>
+          <h1>Industrial Safety <span>&amp; Crowd Analytics</span></h1>
+          <p class="page-description">Real-time person detection, restricted-zone monitoring, and spatial activity mapping.</p>
+        </div>
+        <button class="start-button" id="startButton" type="button">
+          <span class="button-icon" aria-hidden="true">▶</span>
+          <span id="startButtonText">Start monitoring</span>
+        </button>
+      </section>
+
+      <section class="dashboard" aria-label="Live safety dashboard">
+        <article class="panel feed-panel">
+          <div class="panel-header">
+            <div class="panel-heading">
+              <span class="section-index">01</span>
+              <div>
+                <p class="panel-kicker">CAMERA FEED</p>
+                <h2>Live site view</h2>
+              </div>
+            </div>
+            <span class="feed-pill" id="feedPill"><i></i><span id="feedPillText">OFFLINE</span></span>
+          </div>
+
+          <div class="feed-stage">
+            <video id="inputVideo" class="capture-source" autoplay playsinline muted aria-hidden="true"></video>
+            <canvas id="outputCanvas" aria-label="Live camera feed with people detection and safety zone overlays"></canvas>
+            <div class="feed-empty" id="feedEmpty">
+              <span class="empty-camera" aria-hidden="true">◉</span>
+              <strong>Camera feed is not active</strong>
+              <span>Start monitoring to connect your camera and inference service.</span>
+            </div>
+            <div class="feed-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div class="feed-overlay" aria-hidden="true">
