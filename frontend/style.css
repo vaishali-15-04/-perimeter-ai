@@ -168,3 +168,37 @@ button {
   line-height: 1.1;
   letter-spacing: -0.045em;
 }
+
+.page-heading h1 span {
+  color: #a9b3c2;
+  font-weight: 480;
+}
+
+.page-description {
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.start-button {
+  min-width: 176px;
+  height: 43px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 15px;
+  border: 1px solid rgba(99, 221, 165, 0.3);
+  border-radius: 8px;
+  background: var(--green);
+  color: #092016;
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 800;
+  box-shadow: 0 7px 24px rgba(53, 180, 122, 0.12);
+  transition: background 150ms ease, transform 150ms ease, opacity 150ms ease;
+}
+
+.start-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #78e7b5;
