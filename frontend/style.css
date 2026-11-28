@@ -66,3 +66,37 @@ button {
   border-radius: 11px;
   color: var(--green);
   background: linear-gradient(145deg, rgba(99, 221, 165, 0.12), rgba(99, 221, 165, 0.025));
+}
+
+.brand-icon svg {
+  width: 27px;
+  height: 27px;
+}
+
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.brand-copy strong {
+  font-size: 1.08rem;
+  letter-spacing: -0.035em;
+}
+
+.brand-copy strong span {
+  color: var(--green);
+}
+
+.brand-copy small {
+  color: var(--muted);
+  font-size: 0.56rem;
+  font-weight: 750;
+  letter-spacing: 0.17em;
+}
+
+.header-meta,
+.system-state,
+.meta-item {
+  display: flex;
+  align-items: center;
