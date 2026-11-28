@@ -100,3 +100,37 @@
           <article class="warning-banner" id="warningBanner" aria-live="assertive">
             <span class="warning-icon" aria-hidden="true">!</span>
             <div>
+              <p class="panel-kicker">RESTRICTED AREA</p>
+              <h2 id="warningTitle">Zone clear</h2>
+              <p id="warningDescription">No person detected inside Zone A.</p>
+            </div>
+            <span class="warning-state" id="warningState">CLEAR</span>
+          </article>
+
+          <article class="panel zone-panel">
+            <div class="panel-header compact-header">
+              <div>
+                <p class="panel-kicker">MONITORED AREA</p>
+                <h2>Zone A boundary</h2>
+              </div>
+              <span class="zone-status" id="zoneStatus"><i></i><span>ARMED</span></span>
+            </div>
+            <div class="zone-visual" aria-hidden="true">
+              <span class="zone-grid"></span>
+              <span class="zone-box"><i></i><i></i><i></i><i></i></span>
+              <span class="zone-label">ZONE A</span>
+            </div>
+            <div class="zone-coordinates">
+              <span>BOUNDARY COORDINATES</span>
+              <code id="zoneCoordinates">X: 200–600&nbsp;&nbsp; Y: 100–400</code>
+            </div>
+          </article>
+
+          <article class="panel heat-legend-panel">
+            <div class="heat-legend-copy">
+              <span class="heat-icon" aria-hidden="true">◌</span>
+              <div>
+                <h2>Activity heatmap</h2>
+                <p>Recent person detections</p>
+              </div>
+            </div>
