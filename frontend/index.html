@@ -134,3 +134,35 @@
                 <p>Recent person detections</p>
               </div>
             </div>
+            <div class="heat-scale" aria-label="Blue indicates lower activity; red indicates higher activity">
+              <span>LOW</span><i></i><span>HIGH</span>
+            </div>
+          </article>
+        </aside>
+      </section>
+
+      <section class="panel event-panel">
+        <div class="event-header">
+          <div class="panel-heading">
+            <span class="section-index">02</span>
+            <div>
+              <p class="panel-kicker">EVENT STREAM</p>
+              <h2>Monitoring console</h2>
+            </div>
+          </div>
+          <div class="event-header-meta"><span class="console-dot"></span><span id="eventCount">0 EVENTS</span></div>
+        </div>
+        <ol class="event-list" id="eventLog" aria-live="polite">
+          <li class="empty-event" id="emptyEvent">Waiting for monitoring events…</li>
+        </ol>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <span>VISION SYSTEM <b>·</b> YOLOv8 INSTANCE SEGMENTATION</span>
+      <span>PROCESSING IS DEMONSTRATIVE — NOT A CERTIFIED SAFETY ALARM</span>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
