@@ -440,3 +440,37 @@ button {
   width: 6px;
   height: 6px;
   border-radius: 50%;
+}
+
+.person-dot { background: var(--green); }
+.zone-dot { background: var(--red); }
+.heat-dot { background: #758fff; }
+
+.analytics-column {
+  display: grid;
+  grid-template-rows: auto auto auto 1fr;
+  gap: 12px;
+}
+
+.compact-header {
+  min-height: 61px;
+  padding: 0 15px;
+}
+
+.metric-icon {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(99, 221, 165, 0.18);
+  border-radius: 8px;
+  color: var(--green);
+  background: var(--green-dim);
+  font-size: 1.25rem;
+}
+
+.people-metric {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 17px 9px;
