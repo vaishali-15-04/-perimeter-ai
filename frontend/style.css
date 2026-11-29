@@ -270,3 +270,37 @@ button {
   font-size: 0.95rem;
   font-weight: 680;
   letter-spacing: -0.015em;
+}
+
+.feed-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--muted);
+  background: var(--surface-soft);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 0.6rem;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+}
+
+.feed-pill.active {
+  border-color: rgba(99, 221, 165, 0.2);
+  color: var(--green);
+  background: var(--green-dim);
+}
+
+.feed-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 320px;
+  aspect-ratio: 4 / 3;
+  margin: 15px;
+  overflow: hidden;
+  border: 1px solid #222832;
+  border-radius: 8px;
+  background:
