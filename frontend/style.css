@@ -338,3 +338,37 @@ button {
   color: var(--muted);
   text-align: center;
   transition: opacity 160ms ease;
+}
+
+.feed-empty.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.feed-empty strong {
+  color: #cbd2dc;
+  font-size: 0.86rem;
+}
+
+.feed-empty > span:last-child {
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+.empty-camera {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 4px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color: #728096;
+  background: var(--surface);
+  font-size: 1.45rem;
+}
+
+.feed-corners i {
+  position: absolute;
+  z-index: 3;
+  width: 16px;
