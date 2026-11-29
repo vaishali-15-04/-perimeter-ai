@@ -474,3 +474,37 @@ button {
   align-items: center;
   gap: 13px;
   padding: 13px 17px 9px;
+}
+
+.people-metric strong {
+  color: #f4f7fb;
+  font-size: 3.2rem;
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+.people-metric span {
+  color: var(--muted);
+  font-size: 0.59rem;
+  font-weight: 750;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+}
+
+.metric-foot {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 17px 13px;
+  color: var(--muted);
+  font-size: 0.62rem;
+}
+
+.metric-model {
+  color: #bdc7d4;
+  font-family: "SFMono-Regular", Consolas, monospace;
+}
+
+.warning-banner {
+  min-height: 81px;
