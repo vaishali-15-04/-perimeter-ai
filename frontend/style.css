@@ -236,3 +236,37 @@ button {
   justify-content: space-between;
 }
 
+.panel-header {
+  min-height: 72px;
+  padding: 0 17px;
+  border-bottom: 1px solid var(--border);
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.section-index {
+  width: 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  color: #aeb8c7;
+  background: var(--surface-soft);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 0.64rem;
+}
+
+.panel-kicker {
+  margin-bottom: 4px;
+  font-size: 0.57rem;
+}
+
+.panel h2 {
+  font-size: 0.95rem;
+  font-weight: 680;
+  letter-spacing: -0.015em;
