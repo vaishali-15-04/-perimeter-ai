@@ -610,3 +610,37 @@ button {
   border-radius: 6px;
   background: #0b0e13;
 }
+
+.zone-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.55;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.zone-box {
+  position: absolute;
+  top: 16%;
+  left: 31%;
+  width: 38%;
+  height: 68%;
+  border: 1px solid var(--green);
+  background: rgba(99, 221, 165, 0.06);
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.zone-box.intrusion {
+  border-color: var(--red);
+  background: rgba(255, 98, 107, 0.12);
+}
+
+.zone-box i {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border: 1px solid currentColor;
+  color: var(--green);
+}
