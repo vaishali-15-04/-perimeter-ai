@@ -576,3 +576,37 @@ button {
 @keyframes alert-pulse {
   from { box-shadow: 0 0 0 rgba(255, 98, 107, 0); }
   to { box-shadow: 0 0 24px rgba(255, 98, 107, 0.13); }
+}
+
+.zone-panel {
+  padding-bottom: 12px;
+}
+
+.zone-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--green);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 0.56rem;
+  font-weight: 750;
+}
+
+.zone-status.active {
+  color: var(--red);
+}
+
+.zone-status.active i {
+  background: var(--red);
+  box-shadow: 0 0 8px rgba(255, 98, 107, 0.7);
+}
+
+.zone-visual {
+  position: relative;
+  height: 63px;
+  margin: 12px 15px 9px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #0b0e13;
+}
