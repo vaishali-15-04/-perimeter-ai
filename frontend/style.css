@@ -542,3 +542,37 @@ button {
   color: var(--red);
 }
 
+.warning-banner > div {
+  min-width: 0;
+  flex: 1;
+}
+
+.warning-banner .panel-kicker {
+  margin-bottom: 3px;
+  font-size: 0.52rem;
+}
+
+.warning-banner h2 {
+  font-size: 0.86rem;
+}
+
+.warning-banner > div > p:last-child {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.64rem;
+}
+
+.warning-state {
+  color: var(--green);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 0.57rem;
+  font-weight: 800;
+}
+
+.intrusion .warning-state {
+  color: var(--red);
+}
+
+@keyframes alert-pulse {
+  from { box-shadow: 0 0 0 rgba(255, 98, 107, 0); }
+  to { box-shadow: 0 0 24px rgba(255, 98, 107, 0.13); }
