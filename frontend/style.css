@@ -882,3 +882,37 @@ button {
     height: 36px;
   }
 
+  .environment-tag {
+    display: none;
+  }
+
+  .header-meta {
+    gap: 0;
+  }
+
+  .page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+    padding: 22px 0;
+  }
+
+  .page-heading h1 {
+    font-size: 1.65rem;
+  }
+
+  .page-description {
+    max-width: 36ch;
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  .start-button {
+    width: 100%;
+  }
+
+  .panel-header {
+    min-height: 63px;
+    padding: 0 12px;
+  }
+
