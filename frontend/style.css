@@ -848,3 +848,37 @@ button {
   }
 
   .people-panel,
+  .warning-banner {
+    min-height: 120px;
+  }
+
+  .zone-panel,
+  .heat-legend-panel {
+    min-height: 132px;
+  }
+
+  .heat-legend-panel {
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .page-footer span:last-child {
+    text-align: right;
+  }
+}
+
+@media (max-width: 520px) {
+  body {
+    padding: 0 12px 18px;
+  }
+
+  .topbar {
+    height: 64px;
+  }
+
+  .brand-icon {
+    width: 36px;
+    height: 36px;
+  }
+
