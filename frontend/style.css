@@ -916,3 +916,37 @@ button {
     padding: 0 12px;
   }
 
+  .feed-stage {
+    min-height: 230px;
+    margin: 10px;
+  }
+
+  .feed-footer {
+    justify-content: space-between;
+    gap: 4px;
+    padding: 0 10px;
+    font-size: 0.48rem;
+  }
+
+  .analytics-column {
+    gap: 8px;
+  }
+
+  .warning-banner {
+    padding: 9px;
+    gap: 7px;
+  }
+
+  .warning-state {
+    display: none;
+  }
+
+  .zone-coordinates {
+    font-size: 0.46rem;
+  }
+
+  .heat-legend-panel {
+    padding: 0 10px;
+  }
+
+  .heat-scale i {
