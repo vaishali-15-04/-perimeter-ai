@@ -678,3 +678,37 @@ button {
   font-size: 0.53rem;
   letter-spacing: 0.035em;
 }
+
+.zone-coordinates code {
+  color: #c4cedb;
+  font-size: inherit;
+}
+
+.heat-legend-panel {
+  min-height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 14px;
+}
+
+.heat-legend-copy {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.heat-icon {
+  color: #8298ff;
+  font-size: 1.4rem;
+}
+
+.heat-legend-copy h2 {
+  font-size: 0.75rem;
+}
+
+.heat-legend-copy p {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.59rem;
