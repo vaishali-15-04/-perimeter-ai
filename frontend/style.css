@@ -644,3 +644,37 @@ button {
   border: 1px solid currentColor;
   color: var(--green);
 }
+
+.zone-box.intrusion i { color: var(--red); }
+.zone-box i:nth-child(1) { top: -3px; left: -3px; }
+.zone-box i:nth-child(2) { top: -3px; right: -3px; }
+.zone-box i:nth-child(3) { right: -3px; bottom: -3px; }
+.zone-box i:nth-child(4) { bottom: -3px; left: -3px; }
+
+.zone-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  color: var(--green);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 0.52rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  transform: translate(-50%, -50%);
+}
+
+.zone-box.intrusion + .zone-label {
+  color: var(--red);
+}
+
+.zone-coordinates {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 15px;
+  color: var(--muted);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 0.53rem;
+  letter-spacing: 0.035em;
+}
