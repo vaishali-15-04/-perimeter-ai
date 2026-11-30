@@ -950,3 +950,36 @@ button {
   }
 
   .heat-scale i {
+    width: 38px;
+  }
+
+  .event-header {
+    padding: 0 12px;
+  }
+
+  .event-list li {
+    padding: 7px 12px;
+    font-size: 0.59rem;
+  }
+
+  .page-footer {
+    flex-direction: column;
+    font-size: 0.47rem;
+    line-height: 1.5;
+  }
+
+  .page-footer span:last-child {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
