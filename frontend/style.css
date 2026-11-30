@@ -746,3 +746,37 @@ button {
 
 .event-header-meta {
   display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 0.58rem;
+}
+
+.event-list {
+  max-height: 160px;
+  min-height: 62px;
+  overflow: auto;
+  list-style: none;
+}
+
+.event-list li {
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 17px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.035);
+  color: #bcc6d4;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 0.65rem;
+}
+
+.event-list li:last-child {
+  border-bottom: 0;
+}
+
+.event-time {
+  flex: 0 0 auto;
+  color: #728096;
+}
