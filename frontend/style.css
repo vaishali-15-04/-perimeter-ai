@@ -780,3 +780,37 @@ button {
   flex: 0 0 auto;
   color: #728096;
 }
+
+.event-message {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.event-list li.alert-event .event-message {
+  color: var(--red);
+}
+
+.event-list li.normal-event .event-message {
+  color: var(--green);
+}
+
+.empty-event {
+  color: #748093 !important;
+}
+
+.page-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 17px 2px 0;
+  color: #657083;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 0.51rem;
+  letter-spacing: 0.065em;
+}
+
+.page-footer b {
+  color: var(--green);
+}
